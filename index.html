@@ -1,0 +1,1522 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>个人作品集 | Portfolio</title>
+    <meta
+      name="description"
+      content="个人作品集网页：主页、作品信息、作品分类、作品图片、作者介绍、作者联系方式。"
+    />
+    <style>
+      :root {
+        --bg: #fbfbfb;
+        --panel: #ffffff;
+        --text: #121417;
+        --muted: #5d6670;
+        --line: rgba(18, 20, 23, 0.12);
+        --shadow: 0 14px 40px rgba(18, 20, 23, 0.08);
+        --accent: #1e2f35;
+        --accent-2: #b8a689;
+        --radius: 18px;
+        --radius-sm: 12px;
+        --max: 1120px;
+        --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          PingFang SC,
+          Microsoft YaHei,
+          Helvetica,
+          Arial,
+          "Apple Color Emoji",
+          "Segoe UI Emoji";
+        color: var(--text);
+        background: radial-gradient(1200px 700px at 25% -10%, rgba(184, 166, 137, 0.2), transparent 55%),
+          radial-gradient(900px 600px at 100% 0%, rgba(30, 47, 53, 0.18), transparent 50%),
+          var(--bg);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .wrap {
+        width: min(var(--max), calc(100% - 48px));
+        margin: 0 auto;
+      }
+
+      .rail {
+        position: fixed;
+        left: 18px;
+        top: 92px;
+        bottom: 28px;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        gap: 18px;
+        z-index: 10;
+        pointer-events: none;
+        opacity: 0.9;
+      }
+
+      .rail-dots {
+        display: grid;
+        gap: 10px;
+      }
+
+      .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(18, 20, 23, 0.25);
+      }
+
+      .rail-progress {
+        width: 2px;
+        background: rgba(18, 20, 23, 0.08);
+        border-radius: 999px;
+        overflow: hidden;
+        justify-self: center;
+      }
+
+      .rail-progress > span {
+        display: block;
+        width: 100%;
+        height: 30%;
+        background: linear-gradient(var(--accent), rgba(18, 20, 23, 0.25));
+        border-radius: 999px;
+        transform-origin: top;
+        transform: scaleY(0);
+      }
+
+      .rail-label {
+        writing-mode: vertical-rl;
+        letter-spacing: 0.22em;
+        font-size: 12px;
+        color: rgba(18, 20, 23, 0.5);
+        text-transform: uppercase;
+        justify-self: center;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        backdrop-filter: blur(14px);
+        background: rgba(251, 251, 251, 0.78);
+        border-bottom: 1px solid rgba(18, 20, 23, 0.08);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 0;
+      }
+
+      .brand {
+        display: grid;
+        gap: 2px;
+      }
+
+      .brand strong {
+        font-size: 14px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .brand span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .nav a {
+        font-size: 13px;
+        color: rgba(18, 20, 23, 0.78);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 34px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(18, 20, 23, 0.14);
+        background: rgba(255, 255, 255, 0.7);
+        transition:
+          transform 240ms var(--ease),
+          background 240ms var(--ease),
+          border-color 240ms var(--ease);
+      }
+
+      .chip:hover {
+        transform: translateY(-1px);
+        background: rgba(255, 255, 255, 0.92);
+        border-color: rgba(18, 20, 23, 0.2);
+      }
+
+      main {
+        padding-bottom: 64px;
+      }
+
+      section {
+        padding: 72px 0;
+      }
+
+      .hero {
+        padding-top: 38px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 26px;
+        align-items: stretch;
+      }
+
+      .hero-card {
+        background: rgba(255, 255, 255, 0.78);
+        border: 1px solid rgba(18, 20, 23, 0.1);
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+
+      .hero-media {
+        position: relative;
+        height: 420px;
+        background: linear-gradient(135deg, rgba(30, 47, 53, 0.12), rgba(184, 166, 137, 0.18));
+      }
+
+      .hero-media svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        align-content: space-between;
+        padding: 24px;
+      }
+
+      .hero-overlay-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+      }
+
+      .hero-overlay-top span {
+        font-size: 13px;
+        letter-spacing: 0.22em;
+        color: rgba(18, 20, 23, 0.62);
+      }
+
+      .hero-word {
+        display: grid;
+        gap: 12px;
+      }
+
+      .hero-word h1 {
+        margin: 0;
+        font-size: clamp(54px, 6vw, 84px);
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        line-height: 0.95;
+        color: rgba(18, 20, 23, 0.78);
+      }
+
+      .hero-word p {
+        margin: 0;
+        max-width: 52ch;
+        font-size: 14px;
+        color: rgba(18, 20, 23, 0.66);
+        line-height: 1.75;
+      }
+
+      .hero-side {
+        display: grid;
+        gap: 14px;
+        align-content: start;
+      }
+
+      .panel {
+        background: rgba(255, 255, 255, 0.88);
+        border: 1px solid rgba(18, 20, 23, 0.1);
+        border-radius: var(--radius);
+        box-shadow: 0 8px 22px rgba(18, 20, 23, 0.05);
+        overflow: hidden;
+      }
+
+      .panel-body {
+        padding: 18px 18px 16px;
+      }
+
+      .kpi {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .kpi-item {
+        border-radius: var(--radius-sm);
+        border: 1px solid rgba(18, 20, 23, 0.1);
+        background: rgba(251, 251, 251, 0.9);
+        padding: 12px;
+      }
+
+      .kpi-item strong {
+        display: block;
+        font-size: 18px;
+        letter-spacing: 0.02em;
+      }
+
+      .kpi-item span {
+        display: block;
+        margin-top: 4px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        height: 40px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(18, 20, 23, 0.14);
+        background: rgba(255, 255, 255, 0.82);
+        font-size: 13px;
+        cursor: pointer;
+        transition:
+          transform 240ms var(--ease),
+          background 240ms var(--ease),
+          border-color 240ms var(--ease);
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+        border-color: rgba(18, 20, 23, 0.2);
+        background: rgba(255, 255, 255, 0.96);
+      }
+
+      .btn.primary {
+        border-color: rgba(30, 47, 53, 0.38);
+        background: rgba(30, 47, 53, 0.92);
+        color: #fff;
+      }
+
+      .btn.primary:hover {
+        background: rgba(30, 47, 53, 0.98);
+      }
+
+      .section-head {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 22px;
+      }
+
+      .section-head h2 {
+        margin: 0;
+        font-size: 28px;
+        letter-spacing: 0.12em;
+      }
+
+      .section-head p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.8;
+        max-width: 82ch;
+        font-size: 14px;
+      }
+
+      .works {
+        display: grid;
+        gap: 16px;
+      }
+
+      .work-card {
+        display: grid;
+        grid-template-columns: 110px 1fr 160px;
+        gap: 18px;
+        align-items: center;
+        padding: 18px;
+        border-radius: var(--radius);
+        border: 1px solid rgba(18, 20, 23, 0.1);
+        background: rgba(255, 255, 255, 0.86);
+        box-shadow: 0 10px 28px rgba(18, 20, 23, 0.05);
+      }
+
+      .work-index {
+        font-size: 46px;
+        letter-spacing: 0.06em;
+        color: rgba(184, 166, 137, 0.75);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .work-main {
+        display: grid;
+        gap: 10px;
+      }
+
+      .work-main strong {
+        font-size: 18px;
+        letter-spacing: 0.08em;
+      }
+
+      .work-main p {
+        margin: 0;
+        color: rgba(18, 20, 23, 0.66);
+        line-height: 1.75;
+        font-size: 14px;
+      }
+
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .badge {
+        font-size: 12px;
+        color: rgba(18, 20, 23, 0.72);
+        background: rgba(18, 20, 23, 0.04);
+        border: 1px solid rgba(18, 20, 23, 0.08);
+        border-radius: 999px;
+        padding: 6px 10px;
+      }
+
+      .work-meta {
+        justify-self: end;
+        display: grid;
+        gap: 10px;
+        text-align: right;
+      }
+
+      .work-meta span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .work-meta a {
+        justify-self: end;
+      }
+
+      .filters {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin: 14px 0 18px;
+      }
+
+      .filter {
+        border-radius: 999px;
+        border: 1px solid rgba(18, 20, 23, 0.14);
+        background: rgba(255, 255, 255, 0.82);
+        height: 36px;
+        padding: 0 14px;
+        font-size: 13px;
+        cursor: pointer;
+        transition:
+          transform 240ms var(--ease),
+          background 240ms var(--ease),
+          border-color 240ms var(--ease);
+      }
+
+      .filter:hover {
+        transform: translateY(-1px);
+        border-color: rgba(18, 20, 23, 0.2);
+        background: rgba(255, 255, 255, 0.96);
+      }
+
+      .filter[aria-pressed="true"] {
+        background: rgba(30, 47, 53, 0.92);
+        color: #fff;
+        border-color: rgba(30, 47, 53, 0.4);
+      }
+
+      .gallery {
+        border-radius: var(--radius);
+        border: 1px solid rgba(18, 20, 23, 0.1);
+        background: rgba(255, 255, 255, 0.82);
+        padding: 18px;
+      }
+
+      .timeline {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 18px;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+
+      .timeline-line {
+        grid-column: 1 / -1;
+        height: 2px;
+        background: repeating-linear-gradient(
+          to right,
+          rgba(18, 20, 23, 0.26) 0 6px,
+          transparent 6px 12px
+        );
+        border-radius: 999px;
+        position: relative;
+        margin-top: 18px;
+      }
+
+      .timeline-node {
+        width: 14px;
+        height: 14px;
+        border-radius: 999px;
+        background: rgba(30, 47, 53, 0.9);
+        border: 2px solid rgba(255, 255, 255, 0.9);
+        box-shadow: 0 8px 22px rgba(18, 20, 23, 0.16);
+        position: absolute;
+        top: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      .thumbs {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 16px;
+      }
+
+      .thumb {
+        border-radius: 22px;
+        overflow: hidden;
+        border: 1px solid rgba(18, 20, 23, 0.12);
+        background: rgba(251, 251, 251, 0.95);
+        box-shadow: 0 10px 26px rgba(18, 20, 23, 0.05);
+        cursor: pointer;
+        transition: transform 260ms var(--ease);
+        transform: rotate(var(--rot, -6deg));
+      }
+
+      .thumb:hover {
+        transform: rotate(0deg) translateY(-2px);
+      }
+
+      .thumb svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .thumb-caption {
+        padding: 10px 12px 12px;
+        display: grid;
+        gap: 4px;
+      }
+
+      .thumb-caption strong {
+        font-size: 13px;
+        letter-spacing: 0.06em;
+      }
+
+      .thumb-caption span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 16px;
+      }
+
+      .profile {
+        padding: 18px;
+      }
+
+      .profile-top {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .avatar {
+        width: 54px;
+        height: 54px;
+        border-radius: 999px;
+        border: 1px solid rgba(18, 20, 23, 0.14);
+        background: radial-gradient(circle at 30% 20%, rgba(184, 166, 137, 0.65), transparent 55%),
+          radial-gradient(circle at 70% 80%, rgba(30, 47, 53, 0.7), transparent 55%),
+          rgba(18, 20, 23, 0.06);
+      }
+
+      .profile-top strong {
+        display: block;
+        font-size: 16px;
+        letter-spacing: 0.08em;
+      }
+
+      .profile-top span {
+        display: block;
+        margin-top: 4px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .profile p {
+        margin: 14px 0 0;
+        line-height: 1.85;
+        color: rgba(18, 20, 23, 0.7);
+        font-size: 14px;
+      }
+
+      .list {
+        margin: 14px 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 10px;
+      }
+
+      .list li {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 12px 12px;
+        border-radius: 14px;
+        border: 1px solid rgba(18, 20, 23, 0.1);
+        background: rgba(251, 251, 251, 0.95);
+      }
+
+      .list li strong {
+        font-size: 13px;
+        letter-spacing: 0.06em;
+      }
+
+      .list li span {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .contact {
+        padding: 18px;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .contact-card {
+        border-radius: 16px;
+        border: 1px solid rgba(18, 20, 23, 0.1);
+        background: rgba(251, 251, 251, 0.95);
+        padding: 14px;
+        display: grid;
+        gap: 6px;
+      }
+
+      .contact-card strong {
+        font-size: 13px;
+        letter-spacing: 0.06em;
+      }
+
+      .contact-card a,
+      .contact-card span {
+        font-size: 13px;
+        color: rgba(18, 20, 23, 0.72);
+      }
+
+      .form {
+        display: grid;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .field {
+        display: grid;
+        gap: 8px;
+      }
+
+      .field label {
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+      }
+
+      .field input,
+      .field textarea {
+        width: 100%;
+        border-radius: 14px;
+        border: 1px solid rgba(18, 20, 23, 0.14);
+        background: rgba(255, 255, 255, 0.9);
+        padding: 12px 12px;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 200ms var(--ease);
+      }
+
+      .field input:focus,
+      .field textarea:focus {
+        border-color: rgba(30, 47, 53, 0.4);
+      }
+
+      .field textarea {
+        min-height: 110px;
+        resize: vertical;
+      }
+
+      footer {
+        padding: 18px 0 42px;
+        color: rgba(18, 20, 23, 0.6);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        background: rgba(10, 12, 14, 0.7);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        z-index: 80;
+      }
+
+      .lightbox[aria-hidden="false"] {
+        display: flex;
+      }
+
+      .lightbox-card {
+        width: min(980px, 100%);
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(14px);
+      }
+
+      .lightbox-body {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+
+      .lightbox-media {
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .lightbox-media svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .lightbox-info {
+        padding: 18px;
+        display: grid;
+        gap: 10px;
+        color: rgba(255, 255, 255, 0.92);
+      }
+
+      .lightbox-info strong {
+        font-size: 16px;
+        letter-spacing: 0.08em;
+      }
+
+      .lightbox-info p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.72);
+        line-height: 1.8;
+        font-size: 14px;
+      }
+
+      .lightbox-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .lightbox-close {
+        height: 36px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(255, 255, 255, 0.08);
+        color: rgba(255, 255, 255, 0.92);
+        cursor: pointer;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      @media (max-width: 980px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-media {
+          height: 360px;
+        }
+
+        .work-card {
+          grid-template-columns: 90px 1fr;
+        }
+
+        .work-meta {
+          grid-column: 1 / -1;
+          justify-self: start;
+          text-align: left;
+        }
+
+        .timeline {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .thumbs {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .rail {
+          display: none;
+        }
+
+        section {
+          padding: 56px 0;
+        }
+
+        .wrap {
+          width: min(var(--max), calc(100% - 28px));
+        }
+
+        .nav-links {
+          gap: 10px;
+          flex-wrap: wrap;
+          justify-content: flex-end;
+        }
+
+        .hero-word h1 {
+          letter-spacing: 0.22em;
+        }
+
+        .kpi {
+          grid-template-columns: 1fr;
+        }
+
+        .thumbs {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .lightbox-body {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <aside class="rail" aria-hidden="true">
+      <div class="rail-dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+      <div class="rail-progress"><span id="railFill"></span></div>
+      <div class="rail-label" id="railLabel">Home</div>
+    </aside>
+
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#home" aria-label="回到主页">
+          <strong>Portfolio</strong>
+          <span>作品集 & 画册</span>
+        </a>
+        <nav class="nav-links" aria-label="页面导航">
+          <a class="chip" href="#works">作品信息</a>
+          <a class="chip" href="#categories">作品分类</a>
+          <a class="chip" href="#about">作者介绍</a>
+          <a class="chip" href="#contact">联系方式</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="hero">
+        <div class="wrap hero-grid">
+          <article class="hero-card">
+            <div class="hero-media" id="heroMedia">
+              <div class="hero-overlay">
+                <div class="hero-overlay-top">
+                  <span>Contracted</span>
+                  <span>white</span>
+                </div>
+                <div class="hero-word">
+                  <h1>WHITE</h1>
+                  <p>
+                    这里展示我的个人作品集：包含作品信息、分类筛选、图片画廊以及作者介绍与联系方式。你可以从下方直接浏览或按分类过滤。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <aside class="hero-side">
+            <div class="panel">
+              <div class="panel-body">
+                <div class="kpi">
+                  <div class="kpi-item">
+                    <strong id="kpiWorks">0</strong>
+                    <span>作品数量</span>
+                  </div>
+                  <div class="kpi-item">
+                    <strong id="kpiCats">0</strong>
+                    <span>分类数量</span>
+                  </div>
+                  <div class="kpi-item">
+                    <strong id="kpiYears">0</strong>
+                    <span>覆盖年份</span>
+                  </div>
+                </div>
+                <div style="height: 14px"></div>
+                <div class="actions">
+                  <a class="btn primary" href="#categories">浏览作品图片</a>
+                  <a class="btn" href="#works">查看作品信息</a>
+                  <a class="btn" href="#contact">联系作者</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-body">
+                <div class="badges" id="quickBadges"></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="works">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>作品信息</h2>
+            <p>
+              每个作品包含：标题、分类、时间、简介与关键标签。你可以先在这里快速了解项目背景，再去下方图片画廊查看视觉呈现。
+            </p>
+          </div>
+          <div class="works" id="worksList" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="categories">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>作品分类 & 图片</h2>
+            <p>点击分类按钮过滤作品图片。点击任意图片可放大预览，并查看对应作品的简介与标签。</p>
+          </div>
+          <div class="filters" id="filters" role="toolbar" aria-label="作品分类筛选"></div>
+          <div class="gallery">
+            <div class="timeline" aria-hidden="true">
+              <div class="timeline-line" id="timelineLine"></div>
+            </div>
+            <div class="thumbs" id="thumbs" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>作者介绍</h2>
+            <p>
+              这里是作者简介模块。你可以把内容替换为自己的经历、技能栈、擅长方向与个人偏好，让作品集更像“你的名片”。
+            </p>
+          </div>
+
+          <div class="about-grid">
+            <div class="panel profile">
+              <div class="profile-top">
+                <div class="avatar" aria-hidden="true"></div>
+                <div>
+                  <strong id="authorName">你的名字</strong>
+                  <span id="authorTitle">设计 / 前端 / 多媒体</span>
+                </div>
+              </div>
+              <p id="authorBio">
+                我关注极简视觉与信息层级表达，擅长将内容组织成清晰、可浏览、可交互的体验。作品覆盖 UI 设计、品牌视觉、插画与网页实现。
+              </p>
+              <ul class="list" id="authorList"></ul>
+            </div>
+
+            <div class="panel profile">
+              <div class="panel-body">
+                <div class="grid">
+                  <div>
+                    <strong style="letter-spacing: 0.12em">能力概览</strong>
+                    <ul class="list" id="skillsList"></ul>
+                  </div>
+                  <div>
+                    <strong style="letter-spacing: 0.12em">工具偏好</strong>
+                    <ul class="list" id="toolsList"></ul>
+                  </div>
+                </div>
+                <div style="height: 14px"></div>
+                <div class="actions">
+                  <a class="btn primary" href="#contact">获取合作信息</a>
+                  <a class="btn" href="#categories">回到画廊</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>作者联系方式</h2>
+            <p>提供常用联系方式与一个简单的留言表单（本地静态页不做后端提交，可用于展示）。</p>
+          </div>
+
+          <div class="panel contact">
+            <div class="contact-grid" id="contactCards"></div>
+
+            <form class="form" id="contactForm">
+              <div class="field">
+                <label for="cName">姓名</label>
+                <input id="cName" name="name" autocomplete="name" placeholder="请输入你的姓名" />
+              </div>
+              <div class="field">
+                <label for="cEmail">邮箱</label>
+                <input
+                  id="cEmail"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="name@example.com"
+                />
+              </div>
+              <div class="field">
+                <label for="cMsg">留言</label>
+                <textarea id="cMsg" name="message" placeholder="想合作/想咨询/想交流的内容..."></textarea>
+              </div>
+              <div class="actions">
+                <button class="btn primary" type="submit">生成邮件草稿</button>
+                <button class="btn" type="reset">清空</button>
+              </div>
+              <div class="sr-only" aria-live="polite" id="formLive"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">© <span id="yearNow"></span> portfolio — minimal layout</div>
+    </footer>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="作品预览">
+      <div class="lightbox-card">
+        <div class="lightbox-body">
+          <div class="lightbox-media" id="lightboxMedia"></div>
+          <div class="lightbox-info">
+            <div class="lightbox-top">
+              <strong id="lightboxTitle">作品</strong>
+              <button class="lightbox-close" id="lightboxClose" type="button">关闭</button>
+            </div>
+            <p id="lightboxDesc"></p>
+            <div class="badges" id="lightboxBadges"></div>
+            <div class="badges">
+              <span class="badge" id="lightboxCat"></span>
+              <span class="badge" id="lightboxYear"></span>
+            </div>
+            <a class="btn" id="lightboxJump" href="#works">查看作品信息</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const svgUri = (svg) => `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+
+      const makeHeroSVG = () => {
+        const svg = `
+          <svg viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="封面示意图">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#d9d9d9"/>
+                <stop offset="1" stop-color="#b9b9b9"/>
+              </linearGradient>
+              <filter id="s" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="rgba(0,0,0,0.18)"/>
+              </filter>
+            </defs>
+            <rect width="1200" height="620" fill="url(#g)"/>
+            <rect x="70" y="88" width="1060" height="420" rx="24" fill="rgba(255,255,255,0.25)"/>
+            <g filter="url(#s)">
+              <path d="M270 480c-38-76-40-190 18-250 68-71 186-49 212 22 22 60-10 152-48 228-23 46-66 60-116 60h-66c-31 0-54-14-70-60z" fill="#f3f4f5"/>
+              <path d="M544 500c-52-78-52-202 20-268 80-73 214-46 236 40 18 71-22 172-60 242-22 40-54 52-92 52h-80c-30 0-52-10-64-66z" fill="#f6f6f6"/>
+              <path d="M830 488c-42-86-30-206 38-266 76-66 216-38 232 56 12 76-26 180-70 252-18 30-44 38-78 38h-92c-22 0-44-6-30-80z" fill="#f2f2f2"/>
+              <path d="M292 216c12-24 40-42 76-42 36 0 58 16 66 38-14 18-38 32-76 32-34 0-56-10-66-28z" fill="#8b1f2d" opacity="0.9"/>
+              <path d="M570 202c10-22 38-38 70-38 34 0 56 14 66 34-14 18-38 30-70 30-34 0-56-10-66-26z" fill="#c79b79" opacity="0.9"/>
+              <path d="M862 210c10-22 36-38 68-38 34 0 54 14 64 34-12 18-34 30-68 30-32 0-54-10-64-26z" fill="#1e2f35" opacity="0.9"/>
+            </g>
+            <rect x="0" y="500" width="1200" height="120" fill="rgba(0,0,0,0.06)"/>
+          </svg>`;
+        return svg;
+      };
+
+      const makeThumbSVG = (seed) => {
+        const palette = [
+          ["#f2f3f4", "#1e2f35", "#b8a689"],
+          ["#f4f2ef", "#2e3035", "#d1b48b"],
+          ["#f6f5f2", "#2a3d3f", "#c7a07f"],
+          ["#f2f2f2", "#223238", "#b3a48a"],
+          ["#f7f7f7", "#2b2f33", "#c8b79a"],
+        ];
+        const p = palette[seed % palette.length];
+        const a = 140 + (seed % 5) * 12;
+        const b = 220 + (seed % 4) * 20;
+        const c = 110 + (seed % 3) * 18;
+        const svg = `
+          <svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="作品图片示意图">
+            <defs>
+              <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="${p[0]}"/>
+                <stop offset="1" stop-color="rgba(30,47,53,0.12)"/>
+              </linearGradient>
+              <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="rgba(0,0,0,0.18)"/>
+              </filter>
+            </defs>
+            <rect width="520" height="360" fill="url(#bg)"/>
+            <rect x="34" y="34" width="452" height="292" rx="22" fill="rgba(255,255,255,0.7)" stroke="rgba(18,20,23,0.1)"/>
+            <g filter="url(#sh)">
+              <circle cx="${a}" cy="${c}" r="66" fill="${p[1]}" opacity="0.12"/>
+              <circle cx="${b}" cy="${c + 26}" r="56" fill="${p[2]}" opacity="0.22"/>
+              <path d="M120 268c36-58 76-92 128-94 54-2 96 30 132 92 8 14 2 30-12 36-72 30-198 30-268 0-14-6-20-22-12-34z" fill="${p[1]}" opacity="0.16"/>
+              <path d="M170 248c18-34 42-54 72-56 32-2 58 16 80 52 6 10 2 22-8 26-44 18-122 18-166 0-10-4-14-16-8-22z" fill="${p[2]}" opacity="0.28"/>
+            </g>
+            <text x="54" y="88" font-size="14" fill="rgba(18,20,23,0.55)" letter-spacing="4">PROJECT ${String(seed + 1).padStart(2, "0")}</text>
+            <text x="54" y="118" font-size="24" fill="rgba(18,20,23,0.78)" letter-spacing="6">CONTRACTED</text>
+            <text x="54" y="144" font-size="12" fill="rgba(18,20,23,0.45)" letter-spacing="3">MINIMAL VISUAL STUDY</text>
+          </svg>`;
+        return svg;
+      };
+
+      const data = {
+        author: {
+          name: "你的名字",
+          title: "视觉设计 / 前端实现",
+          bio: "我专注于极简审美与可用性表达，擅长把作品内容做成可浏览、可展示、可复用的网页作品集。这里的图片为可替换的示意图，你可以用真实作品图片替换。",
+          facts: [
+            ["所在地", "你的城市"],
+            ["方向", "UI / Web / 视觉"],
+            ["合作", "毕业设计 / 个人项目 / 商业委托"],
+          ],
+          skills: [
+            ["信息架构", "结构清晰、可读性优先"],
+            ["交互细节", "微动效与反馈一致性"],
+            ["页面实现", "静态页/组件化布局"],
+          ],
+          tools: [
+            ["设计", "Figma / PS / AI"],
+            ["开发", "HTML / CSS / JS"],
+            ["交付", "响应式 / 可维护"],
+          ],
+          contact: [
+            ["邮箱", "mailto:you@example.com", "you@example.com"],
+            ["电话", "tel:+8613800000000", "+86 138 0000 0000"],
+            ["微信", "#", "WeChat_ID"],
+            ["GitHub", "https://github.com/yourname", "github.com/yourname"],
+          ],
+        },
+        works: [
+          {
+            id: "w01",
+            title: "极简作品集网页",
+            year: 2026,
+            category: "Web",
+            tags: ["响应式", "信息层级", "画廊/灯箱"],
+            desc: "以白灰为主色，强调留白与字距，包含作品信息、分类筛选与图片预览。",
+            seed: 0,
+          },
+          {
+            id: "w02",
+            title: "品牌视觉海报系列",
+            year: 2025,
+            category: "Branding",
+            tags: ["版式", "视觉系统", "色彩策略"],
+            desc: "围绕同一主题输出系列海报，统一网格与字体体系。",
+            seed: 1,
+          },
+          {
+            id: "w03",
+            title: "产品 UI 组件库概念",
+            year: 2025,
+            category: "UI",
+            tags: ["组件化", "可用性", "规范"],
+            desc: "针对常见业务场景抽象组件与交互规则，形成可复用 UI 规范。",
+            seed: 2,
+          },
+          {
+            id: "w04",
+            title: "插画主题封面设计",
+            year: 2024,
+            category: "Illustration",
+            tags: ["插画", "构图", "质感"],
+            desc: "以几何与柔和渐变构建封面，突出主题识别与层次。",
+            seed: 3,
+          },
+          {
+            id: "w05",
+            title: "摄影后期风格实验",
+            year: 2024,
+            category: "Photography",
+            tags: ["色调", "对比", "一致性"],
+            desc: "探索统一色调与对比控制，形成可复用的后期方案。",
+            seed: 4,
+          },
+          {
+            id: "w06",
+            title: "三维静物渲染练习",
+            year: 2023,
+            category: "3D",
+            tags: ["材质", "灯光", "渲染"],
+            desc: "以静物为对象练习材质与光线控制，追求真实与简洁。",
+            seed: 5,
+          },
+          {
+            id: "w07",
+            title: "信息图表排版练习",
+            year: 2023,
+            category: "DataViz",
+            tags: ["对齐", "层级", "可读性"],
+            desc: "用同一数据主题输出多版信息图，强调阅读路径与结构。",
+            seed: 6,
+          },
+          {
+            id: "w08",
+            title: "移动端落地页设计",
+            year: 2022,
+            category: "UI",
+            tags: ["转化", "视觉节奏", "组件复用"],
+            desc: "面向移动端浏览优化节奏与信息组织，提升转化效率。",
+            seed: 7,
+          },
+        ],
+      };
+
+      const uniq = (arr) => Array.from(new Set(arr));
+      const byId = (id) => document.getElementById(id);
+
+      const renderHero = () => {
+        byId("heroMedia").style.backgroundImage = `url('${svgUri(makeHeroSVG())}')`;
+        byId("heroMedia").style.backgroundSize = "cover";
+        byId("heroMedia").style.backgroundPosition = "center";
+      };
+
+      const renderKPIs = () => {
+        const years = data.works.map((w) => w.year);
+        const yearSpan = years.length ? `${Math.min(...years)}-${Math.max(...years)}` : "0";
+        const categories = uniq(data.works.map((w) => w.category));
+        byId("kpiWorks").textContent = String(data.works.length);
+        byId("kpiCats").textContent = String(categories.length);
+        byId("kpiYears").textContent = yearSpan;
+        const badges = categories.slice(0, 6).map((c) => `<span class="badge">${c}</span>`).join("");
+        byId("quickBadges").innerHTML = badges;
+      };
+
+      const renderWorksList = (works) => {
+        byId("worksList").innerHTML = works
+          .map((w, idx) => {
+            const n = String(idx + 1).padStart(2, "0");
+            const tags = w.tags.map((t) => `<span class="badge">${t}</span>`).join("");
+            return `
+              <article class="work-card" data-id="${w.id}">
+                <div class="work-index">${n}</div>
+                <div class="work-main">
+                  <strong>${w.title}</strong>
+                  <p>${w.desc}</p>
+                  <div class="badges">${tags}</div>
+                </div>
+                <div class="work-meta">
+                  <span>${w.category} · ${w.year}</span>
+                  <a class="btn" href="#categories" data-jump="${w.id}">查看图片</a>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      };
+
+      const renderFilters = (categories) => {
+        const buttons = [
+          { label: "全部", value: "ALL" },
+          ...categories.map((c) => ({ label: c, value: c })),
+        ];
+        byId("filters").innerHTML = buttons
+          .map(
+            (b, i) =>
+              `<button class="filter" type="button" data-filter="${b.value}" aria-pressed="${
+                i === 0
+              }">${b.label}</button>`
+          )
+          .join("");
+      };
+
+      const renderTimeline = (count) => {
+        const line = byId("timelineLine");
+        line.innerHTML = "";
+        const nodes = Math.min(5, Math.max(3, count));
+        for (let i = 0; i < nodes; i++) {
+          const node = document.createElement("span");
+          node.className = "timeline-node";
+          node.style.left = `${(i / (nodes - 1)) * 100}%`;
+          node.style.background = i % 2 === 0 ? "rgba(30,47,53,0.92)" : "rgba(184,166,137,0.92)";
+          line.appendChild(node);
+        }
+      };
+
+      const renderThumbs = (works) => {
+        const rots = [-10, -6, -3, 3, 8, -8, 6, -4, 4, -2];
+        byId("thumbs").innerHTML = works
+          .map((w, i) => {
+            const svg = makeThumbSVG(w.seed);
+            return `
+              <figure class="thumb" style="--rot:${rots[i % rots.length]}deg" data-id="${w.id}" tabindex="0" role="button" aria-label="打开作品预览：${w.title}">
+                ${svg}
+                <figcaption class="thumb-caption">
+                  <strong>${w.title}</strong>
+                  <span>${w.category} · ${w.year}</span>
+                </figcaption>
+              </figure>
+            `;
+          })
+          .join("");
+        renderTimeline(works.length);
+      };
+
+      const setFilterPressed = (value) => {
+        const btns = Array.from(document.querySelectorAll(".filter"));
+        btns.forEach((b) => {
+          b.setAttribute("aria-pressed", String(b.dataset.filter === value));
+        });
+      };
+
+      const openLightbox = (work) => {
+        const lb = byId("lightbox");
+        byId("lightboxMedia").innerHTML = makeThumbSVG(work.seed);
+        byId("lightboxTitle").textContent = work.title;
+        byId("lightboxDesc").textContent = work.desc;
+        byId("lightboxCat").textContent = work.category;
+        byId("lightboxYear").textContent = String(work.year);
+        byId("lightboxBadges").innerHTML = work.tags.map((t) => `<span class="badge">${t}</span>`).join("");
+        byId("lightboxJump").setAttribute("href", `#works`);
+        lb.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      };
+
+      const closeLightbox = () => {
+        const lb = byId("lightbox");
+        lb.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      };
+
+      const renderAuthor = () => {
+        byId("authorName").textContent = data.author.name;
+        byId("authorTitle").textContent = data.author.title;
+        byId("authorBio").textContent = data.author.bio;
+        byId("authorList").innerHTML = data.author.facts
+          .map(([k, v]) => `<li><strong>${k}</strong><span>${v}</span></li>`)
+          .join("");
+        byId("skillsList").innerHTML = data.author.skills
+          .map(([k, v]) => `<li><strong>${k}</strong><span>${v}</span></li>`)
+          .join("");
+        byId("toolsList").innerHTML = data.author.tools
+          .map(([k, v]) => `<li><strong>${k}</strong><span>${v}</span></li>`)
+          .join("");
+        byId("contactCards").innerHTML = data.author.contact
+          .map(([k, href, text]) => {
+            const link = href && href !== "#" ? `<a href="${href}" target="${href.startsWith("http") ? "_blank" : "_self"}" rel="noreferrer">${text}</a>` : `<span>${text}</span>`;
+            return `<div class="contact-card"><strong>${k}</strong>${link}</div>`;
+          })
+          .join("");
+      };
+
+      const setupInteractions = () => {
+        const categories = uniq(data.works.map((w) => w.category));
+        let current = "ALL";
+
+        renderFilters(categories);
+        renderWorksList(data.works);
+        renderThumbs(data.works);
+
+        byId("filters").addEventListener("click", (e) => {
+          const btn = e.target.closest(".filter");
+          if (!btn) return;
+          current = btn.dataset.filter;
+          setFilterPressed(current);
+          const list = current === "ALL" ? data.works : data.works.filter((w) => w.category === current);
+          renderThumbs(list);
+          updateRailLabel();
+        });
+
+        byId("worksList").addEventListener("click", (e) => {
+          const jump = e.target.closest("[data-jump]");
+          if (!jump) return;
+          const id = jump.getAttribute("data-jump");
+          const work = data.works.find((w) => w.id === id);
+          if (!work) return;
+          current = work.category;
+          setFilterPressed(current);
+          renderThumbs(data.works.filter((w) => w.category === current));
+        });
+
+        const openFromThumb = (el) => {
+          const id = el.getAttribute("data-id");
+          const work = data.works.find((w) => w.id === id);
+          if (!work) return;
+          openLightbox(work);
+        };
+
+        byId("thumbs").addEventListener("click", (e) => {
+          const item = e.target.closest(".thumb");
+          if (!item) return;
+          openFromThumb(item);
+        });
+
+        byId("thumbs").addEventListener("keydown", (e) => {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          const item = e.target.closest(".thumb");
+          if (!item) return;
+          e.preventDefault();
+          openFromThumb(item);
+        });
+
+        byId("lightboxClose").addEventListener("click", closeLightbox);
+        byId("lightbox").addEventListener("click", (e) => {
+          if (e.target === byId("lightbox")) closeLightbox();
+        });
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") closeLightbox();
+        });
+
+        byId("contactForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = byId("cName").value.trim();
+          const email = byId("cEmail").value.trim();
+          const msg = byId("cMsg").value.trim();
+          const to = data.author.contact.find((c) => c[0] === "邮箱")?.[2] || "you@example.com";
+          const subject = encodeURIComponent(`作品集联系：${name || "未署名"}`);
+          const body = encodeURIComponent(`姓名：${name}\n邮箱：${email}\n\n留言：\n${msg}`);
+          window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+          byId("formLive").textContent = "已生成邮件草稿。";
+        });
+      };
+
+      const updateRail = () => {
+        const fill = byId("railFill");
+        const doc = document.documentElement;
+        const max = Math.max(1, doc.scrollHeight - doc.clientHeight);
+        const progress = doc.scrollTop / max;
+        fill.style.transform = `scaleY(${Math.max(0, Math.min(1, progress))})`;
+      };
+
+      const updateRailLabel = () => {
+        const sections = [
+          ["home", "Home"],
+          ["works", "Works"],
+          ["categories", "Gallery"],
+          ["about", "About"],
+          ["contact", "Contact"],
+        ];
+        const top = window.scrollY + 120;
+        let current = "Home";
+        for (const [id, label] of sections) {
+          const el = document.getElementById(id);
+          if (!el) continue;
+          if (el.offsetTop <= top) current = label;
+        }
+        byId("railLabel").textContent = current;
+      };
+
+      const init = () => {
+        renderHero();
+        renderKPIs();
+        renderAuthor();
+        setupInteractions();
+        byId("yearNow").textContent = String(new Date().getFullYear());
+        updateRail();
+        updateRailLabel();
+        window.addEventListener("scroll", () => {
+          updateRail();
+          updateRailLabel();
+        });
+      };
+
+      init();
+    </script>
+  </body>
+</html>
